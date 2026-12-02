@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# local database and eval output (added for Sentinel)
+*.db
+*.sqlite
+/eval-results/
