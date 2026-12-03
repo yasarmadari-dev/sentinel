@@ -1,0 +1,188 @@
+{
+  "summary": {
+    "label": "smoke",
+    "model": "claude-haiku-5-5",
+    "cases": 5,
+    "actionAccuracy": 0.8,
+    "errorDetectionRecall": 0.25,
+    "falseConfidence": 0,
+    "needlessEscalations": 1,
+    "casesWithAllFieldsCorrect": 0,
+    "extractionFailures": 5,
+    "totalInputTokens": 0,
+    "totalOutputTokens": 0,
+    "avgLatencyMs": 447
+  },
+  "results": [
+    {
+      "id": "SHP-001",
+      "label": "missing_hts",
+      "expectedAction": "escalate",
+      "action": "escalate",
+      "actionCorrect": true,
+      "errorsDetected": false,
+      "fields": {
+        "invoice_number": false,
+        "invoice_currency": false,
+        "invoice_total": false,
+        "incoterm": false,
+        "invoice_consignee": false,
+        "line_skus": false,
+        "line_qty": false,
+        "line_unit_price": false,
+        "line_hts": false,
+        "packing_qty": false,
+        "packing_kg": false,
+        "bl_consignee": false,
+        "bl_kg": false,
+        "bl_currency": false
+      },
+      "allFieldsCorrect": false,
+      "extractionError": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chea4VqyXpHCpvstpdX4b\"}",
+      "confidence": 0,
+      "issues": [
+        "weight_mismatch",
+        "missing_incoterm"
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "ms": 579
+    },
+    {
+      "id": "SHP-002",
+      "label": "consignee_typo",
+      "expectedAction": "escalate",
+      "action": "escalate",
+      "actionCorrect": true,
+      "errorsDetected": false,
+      "fields": {
+        "invoice_number": false,
+        "invoice_currency": false,
+        "invoice_total": false,
+        "incoterm": false,
+        "invoice_consignee": false,
+        "line_skus": false,
+        "line_qty": false,
+        "line_unit_price": false,
+        "line_hts": false,
+        "packing_qty": false,
+        "packing_kg": false,
+        "bl_consignee": false,
+        "bl_kg": false,
+        "bl_currency": false
+      },
+      "allFieldsCorrect": false,
+      "extractionError": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chea4VpyMNkuFHREyQSYW\"}",
+      "confidence": 0,
+      "issues": [
+        "weight_mismatch",
+        "missing_incoterm"
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "ms": 555
+    },
+    {
+      "id": "SHP-003",
+      "label": "weight_mismatch",
+      "expectedAction": "escalate",
+      "action": "escalate",
+      "actionCorrect": true,
+      "errorsDetected": true,
+      "fields": {
+        "invoice_number": false,
+        "invoice_currency": false,
+        "invoice_total": false,
+        "incoterm": false,
+        "invoice_consignee": false,
+        "line_skus": false,
+        "line_qty": false,
+        "line_unit_price": false,
+        "line_hts": false,
+        "packing_qty": false,
+        "packing_kg": false,
+        "bl_consignee": false,
+        "bl_kg": false,
+        "bl_currency": false
+      },
+      "allFieldsCorrect": false,
+      "extractionError": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chea4VugTn3t3Z2Cabfx4\"}",
+      "confidence": 0,
+      "issues": [
+        "weight_mismatch",
+        "missing_incoterm"
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "ms": 557
+    },
+    {
+      "id": "SHP-004",
+      "label": "clean",
+      "expectedAction": "auto_resolve",
+      "action": "escalate",
+      "actionCorrect": false,
+      "errorsDetected": true,
+      "fields": {
+        "invoice_number": false,
+        "invoice_currency": false,
+        "invoice_total": false,
+        "incoterm": false,
+        "invoice_consignee": false,
+        "line_skus": false,
+        "line_qty": false,
+        "line_unit_price": false,
+        "line_hts": false,
+        "packing_qty": false,
+        "packing_kg": false,
+        "bl_consignee": false,
+        "bl_kg": false,
+        "bl_currency": false
+      },
+      "allFieldsCorrect": false,
+      "extractionError": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chea4X49jGSYvqqdammg1\"}",
+      "confidence": 0,
+      "issues": [
+        "weight_mismatch",
+        "missing_incoterm"
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "ms": 269
+    },
+    {
+      "id": "SHP-005",
+      "label": "consignee_typo",
+      "expectedAction": "escalate",
+      "action": "escalate",
+      "actionCorrect": true,
+      "errorsDetected": false,
+      "fields": {
+        "invoice_number": false,
+        "invoice_currency": false,
+        "invoice_total": false,
+        "incoterm": false,
+        "invoice_consignee": false,
+        "line_skus": false,
+        "line_qty": false,
+        "line_unit_price": false,
+        "line_hts": false,
+        "packing_qty": false,
+        "packing_kg": false,
+        "bl_consignee": false,
+        "bl_kg": false,
+        "bl_currency": false
+      },
+      "allFieldsCorrect": false,
+      "extractionError": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011Chea4X39eYTNYc54hzkxV\"}",
+      "confidence": 0,
+      "issues": [
+        "weight_mismatch",
+        "missing_incoterm"
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "ms": 274
+    }
+  ]
+}
