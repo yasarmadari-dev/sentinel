@@ -2,11 +2,11 @@ import { eq } from "drizzle-orm";
 import { db, schema, logAudit } from "./db";
 import { decideShipment } from "./agent";
 
-export function processShipment(id: string) {
+export async function processShipment(id: string) {
   const row = db.select().from(schema.shipments).where(eq(schema.shipments.id, id)).get();
   if (!row) throw new Error(`Shipment ${id} not found. Run: npx tsx scripts/seed-db.ts`);
 
-  const { decision, source } = decideShipment({
+  const { decision, extraction } = await decideShipment({
     invoice: row.invoiceText,
     packingList: row.packingText,
     billOfLading: row.blText,
@@ -33,7 +33,9 @@ export function processShipment(id: string) {
     confidence: decision.confidence,
     issueCount: decision.issues.length,
     guardrailsTriggered: decision.guardrailsTriggered,
-    extractionSource: source,
+    extractionSource: extraction.source,
+    extractionError: extraction.error ?? null,
+    tokens: extraction.usage ?? null,
   });
 
   return decision;
