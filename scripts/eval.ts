@@ -112,6 +112,14 @@ async function main() {
   console.log("\n");
 
   const n = results.length;
+    // If most calls failed, the numbers are meaningless: stop instead of printing them.
+  const failedCalls = results.filter((r) => r.extractionError);
+  if (failedCalls.length > n / 2) {
+    console.error(`\n${failedCalls.length} of ${n} extraction calls failed. These results are NOT valid.`);
+    console.error(`First error: ${failedCalls[0].extractionError}`);
+    console.error("Fix the cause (billing, key, model name) and run again. Nothing was saved.");
+    process.exit(1);
+  }
   const withErrors = results.filter((r) => r.expectedAction === "escalate");
   const clean = results.filter((r) => r.expectedAction === "auto_resolve");
 
